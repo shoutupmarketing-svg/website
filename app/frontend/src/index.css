@@ -1,0 +1,226 @@
+
+Action: file_editor create /app/frontend/src/index.css --file-text "@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Manrope:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --bg: #050505;
+    --surface: #0f0f0f;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(255, 255, 255, 0.2);
+    --brand-blue: #0052ff;
+    --brand-orange: #ff6b00;
+    --text-primary: #fafafa;
+    --text-secondary: #a3a3a3;
+    --text-muted: #737373;
+}
+
+html, body, #root {
+    background: #050505;
+    color: #fafafa;
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: 'Manrope', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #050505;
+    overflow-x: hidden;
+}
+
+/* Selection */
+::selection {
+    background: #0052ff;
+    color: #ffffff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: #1a1a1a; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #2a2a2a; }
+
+@layer base {
+    :root {
+        --background: 0 0% 2%;
+        --foreground: 0 0% 98%;
+        --card: 0 0% 6%;
+        --card-foreground: 0 0% 98%;
+        --popover: 0 0% 6%;
+        --popover-foreground: 0 0% 98%;
+        --primary: 220 100% 50%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 22 100% 50%;
+        --secondary-foreground: 0 0% 100%;
+        --muted: 0 0% 14.9%;
+        --muted-foreground: 0 0% 64%;
+        --accent: 22 100% 50%;
+        --accent-foreground: 0 0% 100%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 0 0% 14%;
+        --input: 0 0% 14%;
+        --ring: 220 100% 50%;
+        --radius: 0.75rem;
+    }
+}
+
+@layer base {
+    * { @apply border-border; }
+    body { @apply bg-background text-foreground; font-family: 'Manrope', sans-serif; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Outfit', sans-serif; }
+    .font-mono-brand { font-family: 'Space Mono', monospace; }
+}
+
+/* Brand utility classes */
+.brand-gradient {
+    background: linear-gradient(135deg, #0052ff 0%, #ff6b00 100%);
+}
+.brand-gradient-text {
+    background: linear-gradient(135deg, #3b82f6 0%, #ff6b00 50%, #ffa500 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.brand-border-gradient {
+    position: relative;
+}
+.brand-border-gradient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    background: linear-gradient(135deg, #0052ff, #ff6b00);
+    border-radius: inherit;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+.grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.8'/></svg>\");
+    mix-blend-mode: overlay;
+}
+
+.glow-blue { box-shadow: 0 0 50px rgba(0, 82, 255, 0.35); }
+.glow-orange { box-shadow: 0 0 50px rgba(255, 107, 0, 0.35); }
+
+/* Marquee */
+@keyframes marquee-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-left 45s linear infinite;
+}
+.marquee-track-fast {
+    display: flex;
+    width: max-content;
+    animation: marquee-left 28s linear infinite;
+}
+
+/* Pulse dot */
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.15); }
+}
+.pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+
+/* Orbit/float */
+@keyframes float-y {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+.float-y { animation: float-y 5s ease-in-out infinite; }
+
+/* Spotlight card hover */
+.spotlight {
+    position: relative;
+    overflow: hidden;
+}
+.spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 82, 255, 0.10), transparent 40%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
+.spotlight:hover::after { opacity: 1; }
+
+/* Rotating conic border */
+@keyframes conic-spin {
+    0% { transform: rotate(0); }
+    100% { transform: rotate(360deg); }
+}
+.conic-border {
+    position: relative;
+    isolation: isolate;
+}
+.conic-border::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: conic-gradient(from 0deg, transparent 0%, #0052ff 25%, #ff6b00 50%, transparent 75%);
+    border-radius: inherit;
+    z-index: -1;
+    animation: conic-spin 6s linear infinite;
+}
+.conic-border::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #0a0a0a;
+    border-radius: inherit;
+    z-index: -1;
+}
+
+/* Section divider dotted grid */
+.grid-bg {
+    background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+/* Shiny text */
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+.shimmer {
+    background: linear-gradient(90deg, #737373 0%, #fafafa 50%, #737373 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3.5s linear infinite;
+}
+
+/* Tag pill */
+.tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.03);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #a3a3a3;
+}
+"
+Observation: Overwrite successful: /app/frontend/src/index.css
